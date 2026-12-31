@@ -5,7 +5,7 @@
 ## Current state
 
 - **Done:** nothing yet
-- **In progress:** design session. First full draft of `docs/DESIGN.md` is written
+- **In progress:** design session. The draft of `docs/DESIGN.md` is reworked for Lex Talionis
 - **Next:** Tyler answers the open questions in section 7 and reads the draft. Then approve `docs/DESIGN.md`, then Milestone 0
 - **Blocked:** waiting on those answers
 
@@ -14,3 +14,4 @@
 <!-- YYYY-MM-DD - what happened, what's next -->
 
 - 2026-12-31 - Compared bases, read the limits in the game's source, drafted the design. Next: Tyler's answers
+- 2026-12-31 - Compared Lex Talionis and The Sacred Stones. Tyler tried the first on the phone, and it works. Draft reworked for it. Next: how you travel, then approval

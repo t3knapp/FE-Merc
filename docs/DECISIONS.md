@@ -14,12 +14,12 @@
 - **Decided by Tyler:** "One of my repos is another project, added for context or reuse of resources", and "Correct" to that being `FE_RH`
 - **So:** tools are copied from it on purpose, piece by piece, and nothing is changed there
 
-## 2026-12-31 - Open: the base game
+## 2026-12-31 - Lex Talionis as the base, unless Tyler objects
 
-- **Status:** open. Tyler: "let's talk technical limits first before choosing sacred stones for sure"
-- **Claude proposes** Lex Talionis if it runs well on Tyler's phone, else The Sacred Stones and its decompilation. The first draft proposed The Sacred Stones, before we had read how much walking Lex Talionis already has
-- **For Lex Talionis:** free walking exists, no save limit, quicker to write. **For The Sacred Stones:** a real romhack, a world map, a decompiled source, and tools that already work in The Colosseum
-- **Alternatives:** rejected are FEBuilderGBA alone and the C skill system. Reasons are in [DESIGN.md](DESIGN.md#5-stack-and-why)
+- **Status:** going ahead on it. Tyler asked to talk about limits first, tried a game made with the engine on the phone, and said "Yeah works good". Tyler has not said whether a real GBA romhack matters
+- **Why:** free walking and the combat are there, no save limit, quicker to write and test
+- **The price:** not a romhack, a close copy of the original's feel, and The Colosseum's build tools stay behind
+- **Alternatives rejected:** The Sacred Stones and its decompilation (runner-up, and the way back if the first two spikes fail), FEBuilderGBA alone, the C skill system. Reasons are in [DESIGN.md](DESIGN.md#5-stack-and-why)
 
 ## 2026-12-31 - A successor takes over when the captain dies
 

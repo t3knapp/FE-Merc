@@ -6,11 +6,13 @@
 
 **In one breath:** you lead a small mercenary band through a large land that doesn't wait for you. Walk where you like, take contracts, trade between towns, talk or bluff your way through trouble, and when that fails, fight it out in Fire Emblem combat with people who stay dead.
 
-**How to read this:** *Tyler* marks what Tyler asked for. Everything else is Claude's proposal and open to change, including every name and number. The biggest choices still open are at the top of [section 7](#7-open-questions-and-risks).
+**How to read this:** *Tyler* marks what Tyler asked for. Everything else is Claude's proposal and open to change, including every name and number. What is still open is at the top of [section 7](#7-open-questions-and-risks).
 
 ## 1. Goal
 
-A Fire Emblem hack about a mercenary band in a vast open world (*Tyler*). It should feel like Dwarf Fortress's hero mode or Battle Brothers, with D&D-style encounters that lead into Fire Emblem combat (*Tyler*). You travel, trade, sell services and complete contracts (*Tyler*). It is made for Tyler to play, mostly on a phone. The base game is still open ([section 5](#5-stack-and-why)).
+A Fire Emblem fan game about a mercenary band in a vast open world (*Tyler*). It should feel like Dwarf Fortress's hero mode or Battle Brothers, with D&D-style encounters that lead into Fire Emblem combat (*Tyler*). You travel, trade, sell services and complete contracts (*Tyler*). It is made for Tyler to play in a phone's browser, and it also runs on a PC.
+
+It is built on [Lex Talionis](https://gitlab.com/rainlash/lt-maker), a free engine that plays like the GBA games. So it isn't a romhack in the strict sense, and there is no GBA file ([section 5](#5-stack-and-why)).
 
 What each inspiration brings:
 
@@ -28,9 +30,10 @@ What each inspiration brings:
 - Simulating every inhabitant. Towns, factions and bands are simulated, single villagers are not
 - Running an estate or holding a castle
 - A great threat or final showdown in version 1. It can be added later
-- Multiplayer, or several saved games at once. One band uses the room of all three
-- New battle animations of our own. We use the original's and the community's free ones, with credit
-- Changing *The Colosseum* (`FE_RH`). We copy tools from it, and it stays as it is
+- Multiplayer
+- A GBA version
+- New battle animations of our own. We use what the engine brings and the community's free ones, with credit
+- Changing *The Colosseum* (`FE_RH`). We borrow from it, and it stays as it is
 
 ## 3. Behaviors
 
@@ -95,8 +98,10 @@ What each inspiration brings:
 - **B36** (*Tyler*)**:** The player picks an ambition, such as "own 5,000 gold" or "kill the Beast of the North". Reaching it gives renown and a new choice.
 - **B37** (*Tyler*)**:** When the captain dies, the player names a successor from the band and goes on. The game ends when nobody is left, or when the player retires.
 - **B38:** The end shows what became of the band: days, deeds, the fallen and the wealth.
-- **B39:** The game saves by itself in the world and during a fight. Switching off at any point and coming back resumes there. A choice or roll can't be undone by reloading.
-- **B40:** After a new release of the hack, a save from the last one still works.
+- **B39:** The game saves by itself in the world and during a fight. Closing the browser at any point and coming back resumes at the last step or action. A choice or roll can't be undone by reloading.
+- **B40:** After a new release of the game, a save from the last one still works.
+- **B41:** The player can export the save to a file and load it on another device.
+- **B42:** On Tyler's phone, walking and fighting stay smooth (30 frames a second or better) with the whole land in play, and a day passing never freezes the screen for more than half a second.
 
 ## 4. Architecture
 
@@ -111,86 +116,83 @@ What each inspiration brings:
         +------------+--------------- aftermath: loot, wounds, deaths <-----+
 ```
 
-| Part | Job | How sure we are |
-|---|---|---|
-| **Tables** (text files in the repo) | Towns, goods, contracts, encounters, classes, backgrounds, battle pieces | Sure. The Colosseum works this way |
-| **World state** | One compact record of everything that changes, with a version number | Sure about the method. Its size is the main limit |
-| **World clock** | One function that moves the world forward by an hour. The only place where prices, bands and towns change | New, simple rules |
-| **Travel map** | Shows a region and moves figures over it | **Unproven.** Plan: use the engine's own battle map view for it. First spike |
-| **Encounter engine** | Runs an encounter from a table: text, choices, checks, results | Likely. Menus and dialogue exist |
-| **Battle builder** | Terrain, encounter result and enemy list in, map and units out | **Partly proven.** The Colosseum fills fights at run time from tables. Joining map pieces is new. Second spike |
-| **Fight** | The original's engine with our hooks | Sure |
-| **Aftermath** | The only way a fight changes the world | New, simple |
-| **Band** | The game's own units, plus our record of background, quirks, mood, injuries and deeds | Likely |
+**Two halves.** The *world* is plain Python that knows nothing about the engine. The *bridge* shows it on the screen and turns it into fights. The world half can be tested, and played by a computer over thousands of days, without starting the game.
 
-**Rules between parts:** a fight never changes the world directly, only through the aftermath. Contracts, rumors and named enemies point to records in the world state, so nothing is promised that doesn't exist. The world clock and all rules for prices, checks and contracts are plain C without screen code, so the same source is also compiled on a PC and tested over thousands of days in seconds.
-
-### Limits of The Sacred Stones, read from its source
-
-These hold if we build on it. "Can it be raised?" is what we know today, not something we have tried.
-
-| Limit | Number | Can it be raised? | What it means for us |
+| Part | Half | Job | How sure we are |
 |---|---|---|---|
-| Size of the land | 32 MB cartridge, half of it free | No need. A region of 40 by 38 tiles takes about 3 KB before packing | Hundreds of regions fit. Drawing and filling them is the limit |
-| Save memory | 32 KB in all, about 12 KB of it free for the world | **Probably, to 128 KB.** Other GBA games save that way, and emulators [recognize it by a marker in the game](https://zork.net/~st/jottings/GBA_saves.html). The game's saving code would have to be rewritten | Sets how much the world remembers. The draft plans with 8 KB |
-| Working memory | 256 KB, nearly all in use. The Colosseum found 5 KB in what link play leaves | Somewhat. Link play holds about 12 KB in all, and the memory for battle animations is idle while traveling | Most of the world stays in save memory and is read when needed |
-| One map | about 40 by 38 tiles | Not easily | The land is many regions, and each is one map |
-| Fighters in a fight | 51 of ours and 50 enemies saved | No need | Far more than we need |
-| Different people | 255 numbers | Not easily | Hired people reuse numbers. Their names and faces live in our own record |
-| Classes | 127, all taken | Not easily | New classes replace ones we don't use |
-| Stats and health | 31 and 63 | Not easily | Long games need slow growth |
-| Speed | A 16.8 MHz processor | No | Fine for dozens of bands an hour. Not for a simulated history of a whole land |
+| **Tables** | World | Towns, goods, contracts, encounters, backgrounds, battle pieces, as text files | Sure |
+| **World state** | World | Everything that changes, in one structure with a version number | Sure |
+| **World clock** | World | Moves the world forward by an hour. The only place where prices, bands and towns change | New, simple rules |
+| **Rules** | World | Checks, prices, contracts, wages, moods | New, simple |
+| **Battle plan** | World | From ground, encounter and enemies to a grid of terrain and a list of who stands where | New. Must prove that both sides can reach each other |
+| **Travel map** | Bridge | Walk a region, meet others, cross the border | **Partly there.** The engine lets a figure walk a map, visit places and talk, and moves others by itself. Time, terrain cost and crossing regions are ours. Spike A |
+| **Encounter screen** | Bridge | Text, choices, the die | Likely. The engine has dialogue and choices. The die is ours |
+| **Battle builder** | Bridge | Turns a battle plan into a map and units in the engine | **Unproven.** The engine can make units and maps while running, but loads a saved fight's map by name from the project. A built map must be rebuilt first. Spike B |
+| **Fight** | Engine | Fire Emblem combat, animations and enemy AI | There |
+| **Aftermath** | Bridge | The only way a fight changes the world | New, simple |
+| **Band** | Both | Units in the engine, with background, quirks, mood, injuries and deeds in the world | Likely |
 
-**A first budget for the 8 KB:** 40 towns at 32 bytes, 48 bands at 24, 24 contracts at 16, 16 extra records for the band at 64, 32 named enemies at 24, 40 fallen at 24, and 2 KB spare. That is about 7.4 KB including the spare. There is no room for a full second copy, so each record gets its own check sum, and a save cut off halfway costs one record and not the game.
+**Rules between parts**
+
+- A fight never changes the world directly, only through the aftermath.
+- Contracts, rumors and named enemies point to records in the world state, so nothing is promised that doesn't exist.
+- The world half never imports the engine. A check enforces it.
+- Our code lives in the game's own project folder, where the engine loads a game's custom code and its web export packs it. Where the engine has no opening for us, we keep a small, listed patch.
+
+### Limits of Lex Talionis
+
+Read from its source and guides on 2026-12-31. Tyler tried a game made with it on the phone: "Yeah works good". That was ordinary fights, not a large world.
+
+| Limit | What we know | What it means for us |
+|---|---|---|
+| People, classes, stats | No fixed numbers. Caps are settings | The design sets them, not the engine |
+| What the world remembers | No limit in the engine. Saves live in the browser's storage, and a button exports them | B41 matters: clearing browser data deletes a save |
+| One map | No fixed size. The whole map is kept as one picture, so memory grows with its area | Regions of about 60 by 60 tiles to start. Spike A finds the real limit |
+| Speed | Python in a browser is much slower than on a PC, and can't do two things at once | **The main limit.** The world moves in small slices while you walk. B42 is measured on the phone in every milestone |
+| Start | 5 to 20 seconds, by its guide | Fine |
+| Size of the download | itch.io allows 500 MB and 1,000 files | Fine |
+| Offline | The page loads Python from the web | Needs a connection to start |
+| Changes in the engine | It is still being actively developed | We stay on one version and move up on purpose |
 
 ## 5. Stack and why
 
-**The base is open.** Tyler, 2026-12-31: "let's talk technical limits first before choosing sacred stones for sure." There are two real candidates.
+- **Engine: [Lex Talionis](https://gitlab.com/rainlash/lt-maker),** MIT license, at one fixed version (`f3c19a4`, 2026-12-29). A script fetches it, so it isn't copied into our repository.
+- **Language: Python 3.12** with pygame-ce 2.5.7, the versions its browser build runs.
+- **Tests:** `unittest`. The world half is tested alone. The bridge is tested with the engine's own test harness, which plays a level without a screen.
+- **Checks:** ruff for lint and format, mypy for types, as in The Colosseum.
+- **Delivery:** the engine's [web export](https://gitlab.com/rainlash/lt-maker/-/blob/master/docs/source/getting_started/Build-For-Web.md), on an itch.io page set to Draft, which only Tyler can open.
+- **Art stays out of this repository,** which is public. Part of what the engine brings, and much community art, comes from the original games. It is read from the fetched engine and a private folder.
 
-| | The Sacred Stones (US) | [Lex Talionis](https://gitlab.com/rainlash/lt-maker) |
-|---|---|---|
-| **What it is** | The GBA game, changed. A real romhack | A free engine in Python that looks and plays like GBA Fire Emblem. A fangame, not a romhack |
-| **On a phone** | Any GBA emulator, full speed, offline | Since autumn 2026 it [exports to a web page](https://gitlab.com/rainlash/lt-maker/-/blob/master/docs/source/getting_started/Build-For-Web.md) with touch buttons. Starts in 5 to 20 seconds. Saves live in the browser and can be exported |
-| **How much the world remembers** | 12 KB, perhaps about 100 KB | No limit that matters to us |
-| **People, classes, stats** | 255, 127, 31 | No fixed limits |
-| **Free walking** | We build it | Built in: walk a figure over a map, visit marked places, talk to people, and others move by themselves. Time, terrain cost and crossing regions would be ours |
-| **Fire Emblem combat** | The original, ready | Rebuilt in the engine, ready: triangle, classes, growths, battle animations, enemy AI |
-| **Roads between towns** | In the original | Built in |
-| **Assembled battlefields, prices, contracts** | We build them in C | We build them in Python, which is quicker to write and test |
-| **What Tyler has already** | Build, tests, art import, all from The Colosseum | Nothing carries over except art and design |
-| **Biggest unknown** | Free walking, and the bigger save | Speed of a large world in a phone's browser |
+**Why this base.** Free walking and Fire Emblem combat both exist in it, the world can grow without a save limit, and rules are quicker to write and test in Python than in C on a GBA. The price is that it isn't a real GBA game, its feel is a close copy and not the original, and most of The Colosseum's tools stay behind.
 
-**What keeping the original engine saves:** all of the fighting, menus, animations and sound, plus the tools from The Colosseum. Lex Talionis brings the fighting too, so the real savings of the romhack are the tools, the known speed, and the original's exact feel. The new parts (world, prices, contracts, encounters) are ours to build on either one, and are quicker in Python.
+### What carries over from The Colosseum (`FE_RH`)
 
-**Claude's recommendation: Lex Talionis, if it runs well on Tyler's phone.** Free walking, the biggest risk of this design, is already there, and the world can grow without a save limit. **The Sacred Stones, if being a real GBA romhack matters to Tyler, or if the phone test disappoints.** The design as drafted fits on it.
-
-**The phone test:** play [Blades of Elibe](https://windwardbound.itch.io/fire-emblem-echoes-blades-of-elibe-part-1), a finished first part made with this engine that [runs in the browser](https://feuniverse.us/t/lex-talionis-fire-emblem-echoes-blades-of-elibe-part-1-22-65-chapters/38070). It shows the speed and feel of ordinary fights, and says nothing about a large world.
-
-**If it is The Sacred Stones**
-
-- **Code: C against the headers of [fireemblem8u](https://github.com/FireEmblemUniverse/fireemblem8u), compiled with [agbcc](https://github.com/pret/agbcc).**
-- **Build and tests: Python 3.13,** with the scripts copied from `FE_RH/game` and then changed here: hooks, tables, text, pictures, map painter, community figures and faces, and tests that play the real game in mGBA.
-- **Checks:** ruff for lint and format, mypy for types, `unittest` for tests, as in The Colosseum. clang-format for C is a new tool to say yes to.
-- **Delivery:** a UPS patch. The game file never goes into the repository.
-
-**If it is Lex Talionis:** Python on our own copy of the engine, with the same checks, delivered as a web page. Sections 4 and 6 would need another pass, and the behaviors in section 3 stay.
-
-| Also looked at | Why not |
+| Carries over | Doesn't |
 |---|---|
-| **FEBuilderGBA** | Good for chapters made by hand. Most of this hack is new systems, which are code |
-| **[The C skill system](https://feuniverse.us/t/fe8-modern-c-skillsystem-3-3-0-lts/24614)** | Brings many skills we don't need and takes memory we do. The Colosseum went without it too |
+| The community faces, map figures and battle animations we picked, with their credits and terms (`docs/ART.md`). The engine's editor imports GBA animations and portraits | The build: hooks, compiler, ROM and patch scripts |
+| The way of testing balance: rules in Python, a computer player, thousands of runs (`devtools/fightsim`) | Tests that press buttons in mGBA |
+| Class, item and enemy facts of the original (`docs/library/data`) | C code of the fight rules |
+| Ideas as design: legends, epithets, pasts, moments of mercy, how reports and playtests are written | Tables, unless a rule moves over as well |
+
+### Looked at and not taken
+
+| Base | Why not |
+|---|---|
+| **Fire Emblem: The Sacred Stones** as a romhack | The runner-up, and the way back if spikes A and B fail. A real GBA game with our tools ready. But only about 12 KB of its save is free for the world (perhaps more with a rewritten save), it has 255 people, 127 classes and stats up to 31, walking would be built from nothing, and everything is C |
+| **FEBuilderGBA** | Good for chapters made by hand. Most of this game is new systems |
+| **The C skill system** | Brings many skills we don't need, and has the same GBA limits |
 | **The Blazing Blade or The Binding Blade** | The same limits of the console, and no world map to start from |
 
-**Has it been done?** We found hacks with random runs on this game: [Hetja's Quest](https://feuniverse.us/t/fe8-hetjas-quest-v0-8-03-000-10-31-2025/20622) picks its path, battles and events at random, and [Illusory Dungeon](https://feuniverse.us/t/fire-emblem-illusory-dungeon-a-fire-emblem-rogue-like-fe8/20754) draws from ready chapters. A short search found no free-roaming world like this one, so nobody has shown us how.
+**Has it been done?** We found romhacks with random runs: [Hetja's Quest](https://feuniverse.us/t/fe8-hetjas-quest-v0-8-03-000-10-31-2025/20622) picks its path, battles and events at random, and [Illusory Dungeon](https://feuniverse.us/t/fire-emblem-illusory-dungeon-a-fire-emblem-rogue-like-fe8/20754) draws from ready chapters. A short search found no free-roaming world like this one, on the GBA or on Lex Talionis, so nobody has shown us how.
 
 ## 6. Milestones
 
 Each one ends in something Tyler can play or see.
 
-- **M0: Setup.** Hooks, pre-commit, CI, docs, the build copied from The Colosseum, one passing test in the real game
-- **Spike A: walk.** Move a figure over one region, cross into a second, and save to 128 KB on Tyler's phone (B1, B2). Throwaway code
-- **Spike B: battlefields.** Join pieces into a map and fight on it (B22, B23). Throwaway code
-- **M1: One region.** Walk, clock, three towns, saving (B1, B2, B39)
+- **M0: Setup.** Hooks, pre-commit, CI, docs, the engine fetched at its fixed version, one passing test, and an empty game that opens on Tyler's phone
+- **Spike A: walk.** Walk a large region, cross into a second, 50 bands moving, measured on the phone (B1, B2, B4, B42). Throwaway code
+- **Spike B: battlefields.** Join pieces into a map, fight on it, close the browser in the middle and resume (B22, B23, B39). Throwaway code
+- **M1: One region.** Walk, clock, three towns, saving (B1, B2, B39, B41)
 - **M2: One loop.** A board with "clear a camp", a fight, pay, wages and food, death (B7, B10, B21 to B25, B29, B30). **The first version that is a game**
 - **M3: Encounters.** The engine, the die and the first twelve encounters (B16 to B20, B26)
 - **M4: The band.** Captain, hiring, backgrounds, quirks, levels, successors (B27, B28, B31, B37)
@@ -198,14 +200,14 @@ Each one ends in something Tyler can play or see.
 - **M6: A living world.** Bands that move, factions, rumors, seeds (B3 to B5, B33, B35)
 - **M7: All contracts,** haggling and renown (B8, B9, B11)
 - **M8: Memory.** Deeds, returning enemies, ambitions, the end page (B32, B34, B36, B38)
-- **M9: The whole land.** All regions and towns, saves that survive a new version (B40), balance, version 1
+- **M9: The whole land.** All regions and towns, saves that survive a new version (B40), smooth with everything in it (B42), balance, version 1
 
 ## 7. Open questions and risks
 
 ### For Tyler
 
-1. **Which base?** The Sacred Stones or Lex Talionis, compared in [section 5](#5-stack-and-why).
-2. **How do you travel?** Drafted as walking freely over the land (B1). The other way is roads between towns, as in the original, which is safer and quicker to build but less open.
+1. **How do you travel?** Drafted as walking freely over the land (B1). The other way is roads between towns, which is quicker to build but less open.
+2. **Is it fine that this isn't a real GBA romhack?** We go ahead on Lex Talionis unless Tyler objects.
 
 ### Assumed until Tyler says otherwise
 
@@ -218,9 +220,11 @@ Each one ends in something Tyler can play or see.
 
 | Risk | What we do |
 |---|---|
-| The travel map doesn't work in the battle view, or feels slow | Spike A comes first. Roads between towns is the way back |
+| A large world is slow in the phone's browser | Spike A measures it first. The world moves in slices, and regions out of sight move roughly. The way back is a smaller world |
 | Built battlefields are dull or unfair | Spike B, larger hand-made pieces, and a check that every map can be crossed |
-| The world doesn't fit in the save, or in working memory | A fixed budget for both, checked by the build. Spike A measures how fast save memory can be read |
+| The engine changes under us | One fixed version, few patches, and tests at the seams |
+| A save is lost with the browser's data | Export to a file (B41), with a reminder now and then |
+| The page can't be shown to others, because of art from the original games | It stays a private draft. Sharing it is a separate decision |
 | Too much to write. Encounters are what makes the world feel alive | Encounters are plain tables with blanks for names and places. Twelve first, then we see how quickly they repeat |
-| The economy breaks: trade beats fighting, or wages crush a new band | The rules run on a PC over thousands of days before anyone plays |
+| The economy breaks: trade beats fighting, or wages crush a new band | The world half runs over thousands of days before anyone plays |
 | It grows without end | M2 is a small whole game. After it we can stop at any milestone |
