@@ -19,3 +19,9 @@
 - **Status:** Claude's proposal, decided when Tyler approves the design
 - **Why:** the only GBA Fire Emblem with a world map, a decompiled source, and tools that already work in The Colosseum
 - **Alternatives rejected:** Lex Talionis (no GBA limits, but not a romhack and weak on phones), FEBuilderGBA alone, the C skill system. Reasons are in [DESIGN.md](DESIGN.md#5-stack-and-why)
+
+## 2026-12-31 - A successor takes over when the captain dies
+
+- **Decided by Tyler,** on a card: "A successor takes over" (B37)
+- **Why:** the band is the hero, and a long game survives one bad roll
+- **Alternatives rejected:** the story ending with the captain

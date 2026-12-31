@@ -6,7 +6,7 @@
 
 - **Done:** nothing yet
 - **In progress:** design session. First full draft of `docs/DESIGN.md` is written
-- **Next:** Tyler answers the three questions in section 7 and reads the draft. Then approve `docs/DESIGN.md`, then Milestone 0
+- **Next:** Tyler answers the open questions in section 7 and reads the draft. Then approve `docs/DESIGN.md`, then Milestone 0
 - **Blocked:** waiting on those answers
 
 ## Log
