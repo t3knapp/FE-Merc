@@ -32,7 +32,7 @@ What each inspiration brings:
 - A great threat or final showdown in version 1. It can be added later
 - Multiplayer
 - A GBA version
-- New battle animations of our own. We use what the engine brings and the community's free ones, with credit
+- New battle animations of our own. We use what the engine brings and the community's free art, with credit (*Tyler*)
 - Changing *The Colosseum* (`FE_RH`). We borrow from it, and it stays as it is
 
 ## 3. Behaviors
@@ -79,6 +79,7 @@ Written for single fighters as in Fire Emblem. Tyler wants the combat to "flow l
 - **B24:** A fight brings up to 8 of the band and up to 16 enemies.
 - **B25:** The band can retreat by leaving over its own map edge. Whoever is left behind is lost, and the contract may fail.
 - **B26:** Enemies who are losing badly can flee or yield. The player can let them go, rob them or hire one.
+- **B43** (*Tyler*, "for now")**:** A clash plays as a full Fire Emblem battle animation, with both fighters large on their own screen. The player can turn this off and see it on the map, or skip it.
 
 ### The band
 
@@ -212,6 +213,15 @@ The code that decides and shows a clash is about 4,700 lines of the engine's 109
 
 **Claude's recommendation: small groups.** It keeps the flow of Fire Emblem, feels like leading a band and not eight heroes, gives nameless hirelings a place, and needs fewer moves on a phone. It can start as single fighters (M2) and add followers later, so nothing is lost if it isn't fun. We would try it on paper or in a spike before building on it.
 
+**How followers would look in a battle animation**
+
+- **They stand behind their leader,** a little back and to the side, partly covered. The engine already draws one partner like this, 20 dots behind. We add a second, further back.
+- **They act in turn, never all at once.** The leader's exchange plays first, in full. Then each follower steps in for one strike with their usual animation. That keeps the picture readable on 240 by 160 dots.
+- **A follower who takes a blow** changes places with the leader for that hit. The engine does this for a partner too.
+- **A follower who falls** plays the usual death and the place stays empty.
+- **The price is time.** Two full groups could show up to four extra strikes in a clash. So follower strikes need a shorter form or faster playback, and B43 lets the player skip.
+- **Full squads** don't fit this way. Up to 18 figures at the usual size have no room on the screen, so they would need small figures or a new kind of scene. Keeping the animations speaks for single fighters or small groups.
+
 ### An engine of our own
 
 There are two ways to make one.
@@ -242,6 +252,7 @@ There are two ways to make one.
 - **Tests:** `unittest`. The world half is tested alone. The bridge is tested with the engine's own test harness, which plays a level without a screen.
 - **Checks:** ruff for lint and format, mypy for types, as in The Colosseum.
 - **Delivery:** the engine's [web export](https://gitlab.com/rainlash/lt-maker/-/blob/master/docs/source/getting_started/Build-For-Web.md), on an itch.io page set to Draft, which only Tyler can open.
+- **Art: free community pictures** (*Tyler*), mostly from the [community's collection](https://github.com/Klokinator/FE-Repo) that The Colosseum uses. Each artist is credited, and each one's terms are kept: some pictures may not be edited. We take it as a free fan game. Selling it would need other art.
 - **Art stays out of this repository,** which is public. Part of what the engine brings, and much community art, comes from the original games. It is read from the fetched engine and a private folder.
 
 **Why this base.** Fire Emblem combat exists in it, a world map of our own fits into it, the world can grow without a save limit, and rules are quicker to write and test in Python than in C on a GBA. The price is that it isn't a real GBA game, its feel is a close copy and not the original, and most of The Colosseum's tools stay behind.
@@ -273,9 +284,9 @@ Each one ends in something Tyler can play or see.
 
 - **M0: Setup.** Hooks, pre-commit, CI, docs, the engine fetched at its fixed version, one passing test, and an empty game that opens on Tyler's phone
 - **Spike A: the world map on the phone.** The land with real pictures, 50 bands, smooth on Tyler's phone (B1, B2, B4, B42). Throwaway code
-- **Spike B: battlefields.** Join pieces into a map, fight on it, close the browser in the middle and resume (B22, B23, B39). Throwaway code
+- **Spike B: battlefields.** Join pieces into a map, fight on it with battle animations, close the browser in the middle and resume (B22, B23, B39, B43). Throwaway code
 - **M1: A small land.** World map, clock, three towns, saving (B1, B2, B39, B41)
-- **M2: One loop.** A board with "clear a camp", a fight, pay, wages and food, death (B7, B10, B21 to B25, B29, B30). **The first version that is a game**
+- **M2: One loop.** A board with "clear a camp", a fight, pay, wages and food, death (B7, B10, B21 to B25, B29, B30, B43). **The first version that is a game**
 - **M3: Encounters.** The engine, the die and the first twelve encounters (B16 to B20, B26)
 - **M4: The band.** Captain, hiring, backgrounds, quirks, levels, successors (B27, B28, B31, B37)
 - **M5: Trade and services** (B6, B12 to B15)

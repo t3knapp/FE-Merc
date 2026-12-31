@@ -39,3 +39,9 @@
 - **Decided by Tyler:** "The open word aspect should be "zoomed out" like the party travels together in an overworld like final fantasy I think" (B1, B2, B4, B5)
 - **So:** the band walks freely as one figure, step by step, and other bands step along with it
 - **Alternatives rejected:** roads between towns, and walking close up over a land made of many regions
+
+## 2026-12-31 - Community art, and the full battle animations stay
+
+- **Decided by Tyler:** "Yeah for sure on the community art. I think for now I wanna keep the animations" (B43)
+- **Read by Claude:** this is a free fan game. Tyler hasn't said whether selling it ever matters
+- **Alternatives rejected, for now:** fights shown only on the map with small figures
