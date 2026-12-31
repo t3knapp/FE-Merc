@@ -15,3 +15,4 @@
 
 - 2026-12-31 - Compared bases, read the limits in the game's source, drafted the design. Next: Tyler's answers
 - 2026-12-31 - Compared Lex Talionis and The Sacred Stones. Tyler tried the first on the phone, and it works. Draft reworked for it. Next: how you travel, then approval
+- 2026-12-31 - Travel is decided: one figure on a zoomed-out map. Tried it in Lex Talionis with throwaway code, into a built battlefield and back, and it works. Next: which combat, then the engine

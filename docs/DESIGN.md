@@ -39,11 +39,11 @@ What each inspiration brings:
 
 ### The world
 
-- **B1:** From a town, the player can walk the band's figure over a map of the land in any direction the ground allows, across region borders, without choosing from a list of chapters.
-- **B2:** Each step costs time by terrain: road least, then plains, forest, hills. Mountains and deep water block the way. The screen shows day and hour.
+- **B1** (*Tyler*)**:** The whole band travels as one figure on a zoomed-out map of the land, as in Final Fantasy. From a town the player can walk it in any direction the ground allows, without choosing from a list of chapters.
+- **B2:** One tile on this map is about an hour's walk. Each step costs time by terrain: road least, then plains, forest, hills. Mountains and deep water block the way. The screen shows day and hour, and the world moves only when the band moves or rests.
 - **B3:** Every new game has the same land and towns, but different contracts, prices, bands, rumors and people for hire. The same seed gives the same start.
-- **B4:** Other bands (bandits, monsters, caravans, patrols) are visible on the map, move while time passes, and either chase, flee or ignore the player.
-- **B5:** Touching a hostile band starts an encounter. Moving away in time avoids it.
+- **B4:** Other bands (bandits, monsters, caravans, patrols) are figures on the same map. They take their step when the player does, and either chase, flee or ignore the player.
+- **B5:** Meeting a hostile band starts an encounter. If it comes to a fight, the view changes to a battlefield, and afterwards back to the same place on the map.
 - **B6:** Each town has a kind (village, market town, castle, port) that decides which services it offers, and a condition that changes: a raided town has fewer goods and higher prices until it recovers.
 
 ### Contracts and services
@@ -70,6 +70,8 @@ What each inspiration brings:
 - **B20:** The player can always see how a fight looks on paper (danger in skulls) before choosing to fight.
 
 ### Fights
+
+Written for single fighters as in Fire Emblem. Tyler wants the combat to "flow like an FE game" and is thinking about squads, see [Which combat](#which-combat). B21, B24 and B28 change with that choice.
 
 - **B21:** Fights use Fire Emblem's rules: player and enemy phases, weapon triangle, hit and critical chances, terrain.
 - **B22:** The battlefield matches where the band stands: forest in a forest, a bridge at a crossing, streets in a town.
@@ -125,9 +127,9 @@ What each inspiration brings:
 | **World clock** | World | Moves the world forward by an hour. The only place where prices, bands and towns change | New, simple rules |
 | **Rules** | World | Checks, prices, contracts, wages, moods | New, simple |
 | **Battle plan** | World | From ground, encounter and enemies to a grid of terrain and a list of who stands where | New. Must prove that both sides can reach each other |
-| **Travel map** | Bridge | Walk a region, meet others, cross the border | **Partly there.** The engine lets a figure walk a map, slows it on hard ground, and lets it visit places and talk. It can move others too, but too slowly for 50 bands, so moving them is ours, like time and crossing regions. Spike A |
+| **World map** | Bridge | Our own screen inside the engine: the land, the band, other bands, the clock | **Tried, and it works,** see below. Speed on the phone is open. Spike A |
 | **Encounter screen** | Bridge | Text, choices, the die | Likely. The engine has dialogue and choices. The die is ours |
-| **Battle builder** | Bridge | Turns a battle plan into a map and units in the engine | **Unproven.** The engine can make units and maps while running, but loads a saved fight's map by name from the project. A built map must be rebuilt first. Spike B |
+| **Battle builder** | Bridge | Turns a battle plan into a map and units in the engine | **Tried in small, and it works:** a map made while running, a fight on it, and back. A save made in such a fight needs one small change in the engine to load. Joining pieces well is open. Spike B |
 | **Fight** | Engine | Fire Emblem combat, animations and enemy AI | There |
 | **Aftermath** | Bridge | The only way a fight changes the world | New, simple |
 | **Band** | Both | Units in the engine, with background, quirks, mood, injuries and deeds in the world | Likely |
@@ -147,32 +149,33 @@ Read from its source and guides on 2026-12-31. Tyler tried a game made with it o
 |---|---|---|
 | People, classes, stats | No fixed numbers. Caps are settings | The design sets them, not the engine |
 | What the world remembers | No limit in the engine. Saves live in the browser's storage, and a button exports them | B41 matters: clearing browser data deletes a save |
-| One map | No fixed size. The whole map is kept as one picture, so memory grows with its area | Regions of about 60 by 60 tiles to start. Spike A finds the real limit |
+| One map | No fixed size for our world map, since we draw only what is on the screen. A battlefield is kept as one picture | The land can be one map of 256 by 256 tiles or more, without regions |
 | Speed | Python in a browser is much slower than on a PC, and can't do two things at once. [Measured below](#what-we-measured) | **The main limit.** The world moves in small slices while you walk. B42 is measured on the phone in every milestone |
 | Start | 5 to 20 seconds, by its guide | Fine |
 | Size of the download | itch.io allows 500 MB and 1,000 files | Fine |
 | Offline | The page loads Python from the web | Needs a connection to start |
 | Changes in the engine | It is still being actively developed | We stay on one version and move up on purpose |
 
-### What we measured
+### What we tried
 
-On 2026-12-31 we ran the engine on a server without a screen, with a hero and wandering bands on one map. A frame at 30 a second has 33 ms.
+On 2026-12-31 we ran the engine on a server without a screen, with throwaway code. A frame at 30 a second has 33 ms.
 
-| Map | Bands | A usual frame | The slowest 5% |
-|---|---|---|---|
-| 60 by 60 | none | 0.6 ms | 0.6 ms |
-| 60 by 60 | 10 | 1.3 ms | 29 ms |
-| 60 by 60 | 50 | 18 ms | 32 ms |
-| 120 by 120 | 50 | 62 ms | 98 ms |
-| 60 by 60, each band plans its way only once | 50 | 4 ms | 33 ms |
+**A Final Fantasy style world map** as a screen of our own: a land of 256 by 256 tiles, the band as one figure, and other bands taking a simple step whenever it does.
 
-- **The map itself is cheap. Finding the way is dear,** and the engine does it anew for every band three times a second.
-- In a small test, Python built for browsers ran about 3.6 times slower than normal Python on the same server. A phone is slower again.
-- **So the engine's own way of moving bands is too slow for us,** and ours has to plan rarely, spread over many frames. That is ordinary work, not a dead end. These are rough numbers from one short run each, and none is from a phone.
+| Bands | A usual frame | The slowest |
+|---|---|---|
+| 50 | 0.1 ms | 3 ms |
+| 400 | 0.1 ms | 2 ms |
+
+**There and back:** the band walked, met an enemy, and the engine built a battlefield that wasn't in its files. A hero fought there with the engine's own rules, won and gained experience. Then the world map came back at the same hour, and the hero had kept the experience. A save made in the middle of that fight didn't load at first, because the engine looks for the map in its files. With a small change it did.
+
+**The engine's own walking mode** is meant for towns. It moves figures smoothly and plans their ways again and again: 50 bands on 60 by 60 tiles took 18 ms, and 62 ms on 120 by 120. We don't need it for the land. It may suit walking around inside a town.
+
+**What this doesn't show:** the pictures were plain colors, the bands' steps were simple, and nothing ran on a phone. In a small test, Python built for browsers was about 3.6 times slower than normal Python on the same server, and a phone is slower again. Even so there is a lot of room.
 
 ## 5. Stack and why
 
-**Tyler leans to Lex Talionis** ("Kk I lean lt due to support"), and wants an engine of our own weighed first. Claude recommends Lex Talionis, changed wherever we need. The rest of this section is written for it.
+**Not decided.** Tyler leans to Lex Talionis ("Kk I lean lt due to support"), then agreed that things fixed in an engine may not suit this game, and wasn't sure that it can handle a zoomed-out world map. [It can](#what-we-tried). Claude recommends Lex Talionis, changed wherever we need. The rest of this section is written for it.
 
 ### What Lex Talionis does for this design
 
@@ -180,14 +183,34 @@ On 2026-12-31 we ran the engine on a server without a screen, with a hero and wa
 |---|---|---|---|
 | **Fights** (B21, B24) | Triangle, classes, growths, animations, enemy AI, terrain, fog, permadeath | Balance | - |
 | **Retreat, yielding** (B25, B26) | Scripts can remove or change sides of units | The rules | - |
-| **Built battlefields** (B22, B23) | Maps and units can be made while the game runs | Joining the pieces | A saved fight loads its map by name from the project |
-| **Walking** (B1, B2, B5) | Free walking, slower on hard ground, places to visit, people to talk to | Time, regions, a meeting that starts an encounter | It thinks in chapters, each with its own map |
-| **Bands that move** (B4) | Simple walking by themselves | Our own planning | Too slow as it is, see above |
+| **Built battlefields** (B22, B23) | Maps and units can be made while the game runs | Joining the pieces | A saved fight looks for its map in the files. A small change |
+| **World map** (B1 to B5) | Screens of our own fit in, and lead into a fight and back | The map, the clock, meetings | It thinks in chapters. One place, the end of a fight, needs to lead back to our map |
+| **Walking around in a town,** if we want it | Free walking, places to visit, people to talk to | The towns | - |
 | **Encounters** (B16 to B20) | Dialogue, choices, 224 script commands | The die, checks, results | Small screen: 240 by 160 dots |
 | **Trade** (B13 to B15) | Shops, a market, a shared store, money | Prices that move, load | - |
 | **The band** (B27 to B32) | Hiring made-up people, stat changes, tiredness, class changes, a book of records | Backgrounds, wages, mood, wounds, deeds | - |
 | **Contracts, factions, rumors, memory** | Nothing | All of it | - |
 | **Saving** (B39 to B41) | Saves, saving in a fight, export in the browser | The world's own part | - |
+
+### Which combat
+
+Tyler, 2026-12-31: "I do want the combat to flow like an FE game. Maybe more like symphony of war, or maybe we add our own take on it."
+
+| | Single fighters | Small groups (our own take) | Full squads |
+|---|---|---|---|
+| **Like** | Fire Emblem | Between the two | Symphony of War |
+| **One figure on the battlefield is** | One person | A named fighter with up to two followers | A leader and up to eight others, in rows |
+| **A clash** | One against one | The leaders trade blows as in Fire Emblem, and each follower adds one strike or takes one blow | Everyone acts by themselves, and you watch |
+| **You decide** | Every blow | Every clash, and who follows whom | Who is in a squad, and where it goes |
+| **The band** (now 16 people) | 8 fight | 12 to 15 fight, as 4 or 5 groups | Only 2 squads, so it must grow to 40 or more |
+| **People and deaths** | Everyone matters | Named fighters matter most, and followers can rise to be one | Single people blur |
+| **On a phone** | Up to 8 moves a turn | 4 or 5 moves a turn | Few moves, long clashes, tiny figures |
+| **Lex Talionis brings** | All of it | The map, turns, terrain, classes, animations. It knows a partner who strikes along, one for each side. We widen the clash, its preview and its picture | The map, turns, terrain and classes. We write the clash, preview, picture, squad screen and how the enemy judges a clash |
+| **An own engine brings** | Nothing, we write it all | Nothing, we write it all | Nothing, we write it all |
+
+The code that decides and shows a clash is about 4,700 lines of the engine's 109,000. Full squads replace most of that part, and leave the rest. **So squads make Lex Talionis less of a gift, but don't turn the choice around.**
+
+**Claude's recommendation: small groups.** It keeps the flow of Fire Emblem, feels like leading a band and not eight heroes, gives nameless hirelings a place, and needs fewer moves on a phone. It can start as single fighters (M2) and add followers later, so nothing is lost if it isn't fun. We would try it on paper or in a spike before building on it.
 
 ### An engine of our own
 
@@ -210,7 +233,7 @@ There are two ways to make one.
 - **From the Sacred Stones source:** the exact original feel, and speed. The ports are only months old, and their code can't be copied into this public repository without care: we would keep our own changes here and fetch the rest, as The Colosseum does.
 - **With Lex Talionis** most of the gain of an own engine is there: we may change any line. The world half (section 4) doesn't depend on it, so its rules and tests survive if we ever change the base.
 
-**What would change our mind:** if spike A is too slow on the phone even with our own planning, the Android port of the original is the next to try, if Tyler's phone is an Android one.
+**What would change our mind:** a world map or fights that are too slow on Tyler's phone, or a combat so different that little of the engine's is left. Then an own engine for the web is the next to weigh. The Sacred Stones source fits least, because its limits are fixed in the code.
 
 ### The stack
 
@@ -221,7 +244,7 @@ There are two ways to make one.
 - **Delivery:** the engine's [web export](https://gitlab.com/rainlash/lt-maker/-/blob/master/docs/source/getting_started/Build-For-Web.md), on an itch.io page set to Draft, which only Tyler can open.
 - **Art stays out of this repository,** which is public. Part of what the engine brings, and much community art, comes from the original games. It is read from the fetched engine and a private folder.
 
-**Why this base.** Free walking and Fire Emblem combat both exist in it, the world can grow without a save limit, and rules are quicker to write and test in Python than in C on a GBA. The price is that it isn't a real GBA game, its feel is a close copy and not the original, and most of The Colosseum's tools stay behind.
+**Why this base.** Fire Emblem combat exists in it, a world map of our own fits into it, the world can grow without a save limit, and rules are quicker to write and test in Python than in C on a GBA. The price is that it isn't a real GBA game, its feel is a close copy and not the original, and most of The Colosseum's tools stay behind.
 
 ### What carries over from The Colosseum (`FE_RH`)
 
@@ -249,9 +272,9 @@ There are two ways to make one.
 Each one ends in something Tyler can play or see.
 
 - **M0: Setup.** Hooks, pre-commit, CI, docs, the engine fetched at its fixed version, one passing test, and an empty game that opens on Tyler's phone
-- **Spike A: walk.** Walk a large region, cross into a second, 50 bands moving, measured on the phone (B1, B2, B4, B42). Throwaway code
+- **Spike A: the world map on the phone.** The land with real pictures, 50 bands, smooth on Tyler's phone (B1, B2, B4, B42). Throwaway code
 - **Spike B: battlefields.** Join pieces into a map, fight on it, close the browser in the middle and resume (B22, B23, B39). Throwaway code
-- **M1: One region.** Walk, clock, three towns, saving (B1, B2, B39, B41)
+- **M1: A small land.** World map, clock, three towns, saving (B1, B2, B39, B41)
 - **M2: One loop.** A board with "clear a camp", a fight, pay, wages and food, death (B7, B10, B21 to B25, B29, B30). **The first version that is a game**
 - **M3: Encounters.** The engine, the die and the first twelve encounters (B16 to B20, B26)
 - **M4: The band.** Captain, hiring, backgrounds, quirks, levels, successors (B27, B28, B31, B37)
@@ -259,13 +282,13 @@ Each one ends in something Tyler can play or see.
 - **M6: A living world.** Bands that move, factions, rumors, seeds (B3 to B5, B33, B35)
 - **M7: All contracts,** haggling and renown (B8, B9, B11)
 - **M8: Memory.** Deeds, returning enemies, ambitions, the end page (B32, B34, B36, B38)
-- **M9: The whole land.** All regions and towns, saves that survive a new version (B40), smooth with everything in it (B42), balance, version 1
+- **M9: The whole land.** All places and towns, saves that survive a new version (B40), smooth with everything in it (B42), balance, version 1
 
 ## 7. Open questions and risks
 
 ### For Tyler
 
-1. **How do you travel?** Drafted as walking freely over the land (B1). The other way is roads between towns, which is quicker to build but less open.
+1. **Which combat?** Single fighters, small groups or full squads, see [Which combat](#which-combat).
 2. **Which engine, finally?** Lex Talionis changed by us, the Sacred Stones source, or our own from nothing, compared in [section 5](#an-engine-of-our-own). Tyler leans to the first.
 
 ### Assumed until Tyler says otherwise
@@ -279,7 +302,7 @@ Each one ends in something Tyler can play or see.
 
 | Risk | What we do |
 |---|---|
-| A large world is slow in the phone's browser | Spike A measures it first. The world moves in slices, and regions out of sight move roughly. The way back is a smaller world |
+| The game is slow in the phone's browser | Spike A measures it first. The world moves only in steps, and bands far away move roughly |
 | Built battlefields are dull or unfair | Spike B, larger hand-made pieces, and a check that every map can be crossed |
 | The engine changes under us | One fixed version, few patches, and tests at the seams |
 | A save is lost with the browser's data | Export to a file (B41), with a reminder now and then |
