@@ -6,11 +6,11 @@
 
 **In one breath:** you lead a small mercenary band through a large land that doesn't wait for you. Walk where you like, take contracts, trade between towns, talk or bluff your way through trouble, and when that fails, fight it out in Fire Emblem combat with people who stay dead.
 
-**How to read this:** *Tyler* marks what Tyler asked for. Everything else is Claude's proposal and open to change, including every name and number. The biggest choice still open is at the top of [section 7](#7-open-questions-and-risks).
+**How to read this:** *Tyler* marks what Tyler asked for. Everything else is Claude's proposal and open to change, including every name and number. The biggest choices still open are at the top of [section 7](#7-open-questions-and-risks).
 
 ## 1. Goal
 
-A hack of Fire Emblem: The Sacred Stones (US) about a mercenary band in a vast open world (*Tyler*). It should feel like Dwarf Fortress's hero mode or Battle Brothers, with D&D-style encounters that lead into Fire Emblem combat (*Tyler*). You travel, trade, sell services and complete contracts (*Tyler*). It is made for Tyler to play, on a phone or any GBA emulator.
+A Fire Emblem hack about a mercenary band in a vast open world (*Tyler*). It should feel like Dwarf Fortress's hero mode or Battle Brothers, with D&D-style encounters that lead into Fire Emblem combat (*Tyler*). You travel, trade, sell services and complete contracts (*Tyler*). It is made for Tyler to play, mostly on a phone. The base game is still open ([section 5](#5-stack-and-why)).
 
 What each inspiration brings:
 
@@ -125,37 +125,56 @@ What each inspiration brings:
 
 **Rules between parts:** a fight never changes the world directly, only through the aftermath. Contracts, rumors and named enemies point to records in the world state, so nothing is promised that doesn't exist. The world clock and all rules for prices, checks and contracts are plain C without screen code, so the same source is also compiled on a PC and tested over thousands of days in seconds.
 
-### Limits, read from the game's source
+### Limits of The Sacred Stones, read from its source
 
-| Limit | Number | What it means for us |
-|---|---|---|
-| Save memory | 32 KB in all | The original's second and third saved games, link arena and extra map take about 12 KB. That is the room for our world. The budget is 8 KB |
-| Free working memory | about 5 KB found in The Colosseum | The world doesn't fit in it. Most of it stays in save memory and is read from there, or we free screens we don't use |
-| One map | about 40 by 38 tiles | The world is many regions, each one map. Twelve regions make about 18,000 tiles |
-| Fighters saved in a fight | 51 of ours, 50 enemies | Far more than we need |
-| Different people | 255 numbers | Hired people reuse numbers, so their names and faces live in our own record |
-| Classes | 127, all taken | New classes replace ones we don't use |
-| Stats and health | 31 and 63 | Long games need slow growth |
-| Cartridge | 32 MB, of which the original fills 16 | Plenty for maps, words and art |
+These hold if we build on it. "Can it be raised?" is what we know today, not something we have tried.
 
-"Vast" is therefore limited by save memory and by how much we write and draw, not by the cartridge.
+| Limit | Number | Can it be raised? | What it means for us |
+|---|---|---|---|
+| Size of the land | 32 MB cartridge, half of it free | No need. A region of 40 by 38 tiles takes about 3 KB before packing | Hundreds of regions fit. Drawing and filling them is the limit |
+| Save memory | 32 KB in all, about 12 KB of it free for the world | **Probably, to 128 KB.** Other GBA games save that way, and emulators [recognize it by a marker in the game](https://zork.net/~st/jottings/GBA_saves.html). The game's saving code would have to be rewritten | Sets how much the world remembers. The draft plans with 8 KB |
+| Working memory | 256 KB, nearly all in use. The Colosseum found 5 KB in what link play leaves | Somewhat. Link play holds about 12 KB in all, and the memory for battle animations is idle while traveling | Most of the world stays in save memory and is read when needed |
+| One map | about 40 by 38 tiles | Not easily | The land is many regions, and each is one map |
+| Fighters in a fight | 51 of ours and 50 enemies saved | No need | Far more than we need |
+| Different people | 255 numbers | Not easily | Hired people reuse numbers. Their names and faces live in our own record |
+| Classes | 127, all taken | Not easily | New classes replace ones we don't use |
+| Stats and health | 31 and 63 | Not easily | Long games need slow growth |
+| Speed | A 16.8 MHz processor | No | Fine for dozens of bands an hour. Not for a simulated history of a whole land |
 
 **A first budget for the 8 KB:** 40 towns at 32 bytes, 48 bands at 24, 24 contracts at 16, 16 extra records for the band at 64, 32 named enemies at 24, 40 fallen at 24, and 2 KB spare. That is about 7.4 KB including the spare. There is no room for a full second copy, so each record gets its own check sum, and a save cut off halfway costs one record and not the game.
 
 ## 5. Stack and why
 
-- **Base: Fire Emblem: The Sacred Stones (US).** It is the one GBA game in the series with a world map and roaming monsters. Its source has been decompiled, which a hack this far from the original needs. Tyler already has a working way to build, test and play such a hack on a phone.
+**The base is open.** Tyler, 2026-12-31: "let's talk technical limits first before choosing sacred stones for sure." There are two real candidates.
+
+| | The Sacred Stones (US) | [Lex Talionis](https://gitlab.com/rainlash/lt-maker) |
+|---|---|---|
+| **What it is** | The GBA game, changed. A real romhack | A free engine in Python that looks and plays like GBA Fire Emblem. A fangame, not a romhack |
+| **On a phone** | Any GBA emulator, full speed, offline | Since autumn 2026 it [exports to a web page](https://gitlab.com/rainlash/lt-maker/-/blob/master/docs/source/getting_started/Build-For-Web.md) with touch buttons. Starts in 5 to 20 seconds. Saves live in the browser and can be exported |
+| **How much the world remembers** | 12 KB, perhaps about 100 KB | No limit that matters to us |
+| **People, classes, stats** | 255, 127, 31 | No fixed limits |
+| **Free walking** | We build it | Has walking on a map with people to talk to, meant for towns. We would build the travel |
+| **Roads between towns** | In the original | Built in |
+| **Assembled battlefields, prices, contracts** | We build them in C | We build them in Python, which is quicker to write and test |
+| **What Tyler has already** | Build, tests, art import, all from The Colosseum | Nothing carries over except art and design |
+| **Biggest unknown** | Free walking, and the bigger save | Speed of a large world in a phone's browser |
+
+**Claude's recommendation: The Sacred Stones,** as long as the design stays at the size drafted here. It fits, it is the romhack Tyler asked for, and the tools exist. **Lex Talionis is the better base if the world should run much deeper:** hundreds of people with their own lives, or a history that is simulated.
+
+**If it is The Sacred Stones**
+
 - **Code: C against the headers of [fireemblem8u](https://github.com/FireEmblemUniverse/fireemblem8u), compiled with [agbcc](https://github.com/pret/agbcc).**
 - **Build and tests: Python 3.13,** with the scripts copied from `FE_RH/game` and then changed here: hooks, tables, text, pictures, map painter, community figures and faces, and tests that play the real game in mGBA.
-- **Checks:** ruff for lint and format, mypy for types, `unittest` for tests, as in The Colosseum. clang-format for C is new, and is a new tool to say yes to.
+- **Checks:** ruff for lint and format, mypy for types, `unittest` for tests, as in The Colosseum. clang-format for C is a new tool to say yes to.
 - **Delivery:** a UPS patch. The game file never goes into the repository.
 
-| Looked at | Why not |
+**If it is Lex Talionis:** Python on our own copy of the engine, with the same checks, delivered as a web page. Sections 4 and 6 would need another pass, and the behaviors in section 3 stay.
+
+| Also looked at | Why not |
 |---|---|
-| **[Lex Talionis](https://lt-maker.readthedocs.io/)**, a Fire Emblem engine in Python | The strongest rival: no GBA limits at all. But it isn't a romhack, its [guide](https://lt-maker.readthedocs.io/en/latest/source/guides/setup_tutorials/How-To-Play-LT-Games.html) treats Android as a side path, and none of Tyler's tools carry over. It is the fallback if the two spikes fail |
 | **FEBuilderGBA** | Good for chapters made by hand. Most of this hack is new systems, which are code |
 | **[The C skill system](https://feuniverse.us/t/fe8-modern-c-skillsystem-3-3-0-lts/24614)** | Brings many skills we don't need and takes memory we do. The Colosseum went without it too |
-| **The Blazing Blade or The Binding Blade** | No world map to start from |
+| **The Blazing Blade or The Binding Blade** | The same limits of the console, and no world map to start from |
 
 **Has it been done?** We found hacks with random runs on this game: [Hetja's Quest](https://feuniverse.us/t/fe8-hetjas-quest-v0-8-03-000-10-31-2025/20622) picks its path, battles and events at random, and [Illusory Dungeon](https://feuniverse.us/t/fire-emblem-illusory-dungeon-a-fire-emblem-rogue-like-fe8/20754) draws from ready chapters. A short search found no free-roaming world like this one, so nobody has shown us how.
 
@@ -164,7 +183,7 @@ What each inspiration brings:
 Each one ends in something Tyler can play or see.
 
 - **M0: Setup.** Hooks, pre-commit, CI, docs, the build copied from The Colosseum, one passing test in the real game
-- **Spike A: walk.** Move a figure over one region and cross into a second (B1, B2). Throwaway code
+- **Spike A: walk.** Move a figure over one region, cross into a second, and save to 128 KB on Tyler's phone (B1, B2). Throwaway code
 - **Spike B: battlefields.** Join pieces into a map and fight on it (B22, B23). Throwaway code
 - **M1: One region.** Walk, clock, three towns, saving (B1, B2, B39)
 - **M2: One loop.** A board with "clear a camp", a fight, pay, wages and food, death (B7, B10, B21 to B25, B29, B30). **The first version that is a game**
@@ -180,7 +199,8 @@ Each one ends in something Tyler can play or see.
 
 ### For Tyler
 
-1. **How do you travel?** Drafted as walking freely over the land (B1). The other way is roads between towns, as in the original, which is safer and quicker to build but less open.
+1. **Which base?** The Sacred Stones or Lex Talionis, compared in [section 5](#5-stack-and-why).
+2. **How do you travel?** Drafted as walking freely over the land (B1). The other way is roads between towns, as in the original, which is safer and quicker to build but less open.
 
 ### Assumed until Tyler says otherwise
 
