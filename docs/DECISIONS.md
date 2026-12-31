@@ -17,9 +17,9 @@
 ## 2026-12-31 - Open: the base game
 
 - **Status:** open. Tyler: "let's talk technical limits first before choosing sacred stones for sure"
-- **Claude proposes** The Sacred Stones and its decompilation
-- **Why:** the only GBA Fire Emblem with a world map, a decompiled source, and tools that already work in The Colosseum
-- **Alternatives:** Lex Talionis is still in the running. Rejected are FEBuilderGBA alone and the C skill system. Reasons are in [DESIGN.md](DESIGN.md#5-stack-and-why)
+- **Claude proposes** Lex Talionis if it runs well on Tyler's phone, else The Sacred Stones and its decompilation. The first draft proposed The Sacred Stones, before we had read how much walking Lex Talionis already has
+- **For Lex Talionis:** free walking exists, no save limit, quicker to write. **For The Sacred Stones:** a real romhack, a world map, a decompiled source, and tools that already work in The Colosseum
+- **Alternatives:** rejected are FEBuilderGBA alone and the C skill system. Reasons are in [DESIGN.md](DESIGN.md#5-stack-and-why)
 
 ## 2026-12-31 - A successor takes over when the captain dies
 

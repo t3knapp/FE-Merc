@@ -153,13 +153,18 @@ These hold if we build on it. "Can it be raised?" is what we know today, not som
 | **On a phone** | Any GBA emulator, full speed, offline | Since autumn 2026 it [exports to a web page](https://gitlab.com/rainlash/lt-maker/-/blob/master/docs/source/getting_started/Build-For-Web.md) with touch buttons. Starts in 5 to 20 seconds. Saves live in the browser and can be exported |
 | **How much the world remembers** | 12 KB, perhaps about 100 KB | No limit that matters to us |
 | **People, classes, stats** | 255, 127, 31 | No fixed limits |
-| **Free walking** | We build it | Has walking on a map with people to talk to, meant for towns. We would build the travel |
+| **Free walking** | We build it | Built in: walk a figure over a map, visit marked places, talk to people, and others move by themselves. Time, terrain cost and crossing regions would be ours |
+| **Fire Emblem combat** | The original, ready | Rebuilt in the engine, ready: triangle, classes, growths, battle animations, enemy AI |
 | **Roads between towns** | In the original | Built in |
 | **Assembled battlefields, prices, contracts** | We build them in C | We build them in Python, which is quicker to write and test |
 | **What Tyler has already** | Build, tests, art import, all from The Colosseum | Nothing carries over except art and design |
 | **Biggest unknown** | Free walking, and the bigger save | Speed of a large world in a phone's browser |
 
-**Claude's recommendation: The Sacred Stones,** as long as the design stays at the size drafted here. It fits, it is the romhack Tyler asked for, and the tools exist. **Lex Talionis is the better base if the world should run much deeper:** hundreds of people with their own lives, or a history that is simulated.
+**What keeping the original engine saves:** all of the fighting, menus, animations and sound, plus the tools from The Colosseum. Lex Talionis brings the fighting too, so the real savings of the romhack are the tools, the known speed, and the original's exact feel. The new parts (world, prices, contracts, encounters) are ours to build on either one, and are quicker in Python.
+
+**Claude's recommendation: Lex Talionis, if it runs well on Tyler's phone.** Free walking, the biggest risk of this design, is already there, and the world can grow without a save limit. **The Sacred Stones, if being a real GBA romhack matters to Tyler, or if the phone test disappoints.** The design as drafted fits on it.
+
+**The phone test:** play [Blades of Elibe](https://windwardbound.itch.io/fire-emblem-echoes-blades-of-elibe-part-1), a finished first part made with this engine that [runs in the browser](https://feuniverse.us/t/lex-talionis-fire-emblem-echoes-blades-of-elibe-part-1-22-65-chapters/38070). It shows the speed and feel of ordinary fights, and says nothing about a large world.
 
 **If it is The Sacred Stones**
 
