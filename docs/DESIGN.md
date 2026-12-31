@@ -179,6 +179,7 @@ Read from its source and guides on 2026-12-31. Tyler tried a game made with it o
 | Base | Why not |
 |---|---|
 | **Fire Emblem: The Sacred Stones** as a romhack | The runner-up, and the way back if spikes A and B fail. A real GBA game with our tools ready. But only about 12 KB of its save is free for the world (perhaps more with a rewritten save), it has 255 people, 127 classes and stats up to 31, walking would be built from nothing, and everything is C |
+| **[Tactile](https://feuniverse.us/t/tactile-srpg-game-engine-and-fexna/10614)**, another engine for games like this | It is set up with Visual Studio, and may not be sold. We found no web version, no walking mode, and no official release after early 2023. A quick look, not a test |
 | **FEBuilderGBA** | Good for chapters made by hand. Most of this game is new systems |
 | **The C skill system** | Brings many skills we don't need, and has the same GBA limits |
 | **The Blazing Blade or The Binding Blade** | The same limits of the console, and no world map to start from |
