@@ -6,7 +6,7 @@
 
 **In one breath:** you lead a small mercenary band through a large land that doesn't wait for you. Walk where you like, take contracts, trade between towns, talk or bluff your way through trouble, and when that fails, fight it out in Fire Emblem combat with people who stay dead.
 
-**How to read this:** *Tyler* marks what Tyler asked for. Everything else is Claude's proposal and open to change, including every name and number. The choices still open that shape the most are at the top of [section 7](#7-open-questions-and-risks).
+**How to read this:** *Tyler* marks what Tyler asked for. Everything else is Claude's proposal and open to change, including every name and number. The biggest choice still open is at the top of [section 7](#7-open-questions-and-risks).
 
 ## 1. Goal
 
@@ -27,6 +27,7 @@ What each inspiration brings:
 - A map invented from nothing in each new game. The land is hand-made, and who and what is in it changes
 - Simulating every inhabitant. Towns, factions and bands are simulated, single villagers are not
 - Running an estate or holding a castle
+- A great threat or final showdown in version 1. It can be added later
 - Multiplayer, or several saved games at once. One band uses the room of all three
 - New battle animations of our own. We use the original's and the community's free ones, with credit
 - Changing *The Colosseum* (`FE_RH`). We copy tools from it, and it stays as it is
@@ -91,7 +92,7 @@ What each inspiration brings:
 
 ### Goals, death and saving
 
-- **B36:** The player picks an ambition, such as "own 5,000 gold" or "kill the Beast of the North". Reaching it gives renown and a new choice.
+- **B36** (*Tyler*)**:** The player picks an ambition, such as "own 5,000 gold" or "kill the Beast of the North". Reaching it gives renown and a new choice.
 - **B37** (*Tyler*)**:** When the captain dies, the player names a successor from the band and goes on. The game ends when nobody is left, or when the player retires.
 - **B38:** The end shows what became of the band: days, deeds, the fallen and the wealth.
 - **B39:** The game saves by itself in the world and during a fight. Switching off at any point and coming back resumes there. A choice or roll can't be undone by reloading.
@@ -177,10 +178,9 @@ Each one ends in something Tyler can play or see.
 
 ## 7. Open questions and risks
 
-### For Tyler, most important first
+### For Tyler
 
 1. **How do you travel?** Drafted as walking freely over the land (B1). The other way is roads between towns, as in the original, which is safer and quicker to build but less open.
-2. **Is there an end?** Drafted as open-ended, with ambitions you pick (B36). The other way is a great threat that grows and must be faced.
 
 ### Assumed until Tyler says otherwise
 

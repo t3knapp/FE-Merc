@@ -25,3 +25,9 @@
 - **Decided by Tyler,** on a card: "A successor takes over" (B37)
 - **Why:** the band is the hero, and a long game survives one bad roll
 - **Alternatives rejected:** the story ending with the captain
+
+## 2026-12-31 - The player picks the goals
+
+- **Decided by Tyler,** on a card: "Goals you pick" (B36)
+- **Why:** it fits a sandbox and gets to a playable game soonest
+- **Alternatives rejected:** a growing threat with a finale, and both with the threat later. A threat can still be added after version 1
