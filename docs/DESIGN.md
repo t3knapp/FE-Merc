@@ -125,7 +125,7 @@ What each inspiration brings:
 | **World clock** | World | Moves the world forward by an hour. The only place where prices, bands and towns change | New, simple rules |
 | **Rules** | World | Checks, prices, contracts, wages, moods | New, simple |
 | **Battle plan** | World | From ground, encounter and enemies to a grid of terrain and a list of who stands where | New. Must prove that both sides can reach each other |
-| **Travel map** | Bridge | Walk a region, meet others, cross the border | **Partly there.** The engine lets a figure walk a map, visit places and talk, and moves others by itself. Time, terrain cost and crossing regions are ours. Spike A |
+| **Travel map** | Bridge | Walk a region, meet others, cross the border | **Partly there.** The engine lets a figure walk a map, slows it on hard ground, and lets it visit places and talk. It can move others too, but too slowly for 50 bands, so moving them is ours, like time and crossing regions. Spike A |
 | **Encounter screen** | Bridge | Text, choices, the die | Likely. The engine has dialogue and choices. The die is ours |
 | **Battle builder** | Bridge | Turns a battle plan into a map and units in the engine | **Unproven.** The engine can make units and maps while running, but loads a saved fight's map by name from the project. A built map must be rebuilt first. Spike B |
 | **Fight** | Engine | Fire Emblem combat, animations and enemy AI | There |
@@ -148,13 +148,71 @@ Read from its source and guides on 2026-12-31. Tyler tried a game made with it o
 | People, classes, stats | No fixed numbers. Caps are settings | The design sets them, not the engine |
 | What the world remembers | No limit in the engine. Saves live in the browser's storage, and a button exports them | B41 matters: clearing browser data deletes a save |
 | One map | No fixed size. The whole map is kept as one picture, so memory grows with its area | Regions of about 60 by 60 tiles to start. Spike A finds the real limit |
-| Speed | Python in a browser is much slower than on a PC, and can't do two things at once | **The main limit.** The world moves in small slices while you walk. B42 is measured on the phone in every milestone |
+| Speed | Python in a browser is much slower than on a PC, and can't do two things at once. [Measured below](#what-we-measured) | **The main limit.** The world moves in small slices while you walk. B42 is measured on the phone in every milestone |
 | Start | 5 to 20 seconds, by its guide | Fine |
 | Size of the download | itch.io allows 500 MB and 1,000 files | Fine |
 | Offline | The page loads Python from the web | Needs a connection to start |
 | Changes in the engine | It is still being actively developed | We stay on one version and move up on purpose |
 
+### What we measured
+
+On 2026-12-31 we ran the engine on a server without a screen, with a hero and wandering bands on one map. A frame at 30 a second has 33 ms.
+
+| Map | Bands | A usual frame | The slowest 5% |
+|---|---|---|---|
+| 60 by 60 | none | 0.6 ms | 0.6 ms |
+| 60 by 60 | 10 | 1.3 ms | 29 ms |
+| 60 by 60 | 50 | 18 ms | 32 ms |
+| 120 by 120 | 50 | 62 ms | 98 ms |
+| 60 by 60, each band plans its way only once | 50 | 4 ms | 33 ms |
+
+- **The map itself is cheap. Finding the way is dear,** and the engine does it anew for every band three times a second.
+- In a small test, Python built for browsers ran about 3.6 times slower than normal Python on the same server. A phone is slower again.
+- **So the engine's own way of moving bands is too slow for us,** and ours has to plan rarely, spread over many frames. That is ordinary work, not a dead end. These are rough numbers from one short run each, and none is from a phone.
+
 ## 5. Stack and why
+
+**Tyler leans to Lex Talionis** ("Kk I lean lt due to support"), and wants an engine of our own weighed first. Claude recommends Lex Talionis, changed wherever we need. The rest of this section is written for it.
+
+### What Lex Talionis does for this design
+
+| Part of the design | There already | We add | Works against us |
+|---|---|---|---|
+| **Fights** (B21, B24) | Triangle, classes, growths, animations, enemy AI, terrain, fog, permadeath | Balance | - |
+| **Retreat, yielding** (B25, B26) | Scripts can remove or change sides of units | The rules | - |
+| **Built battlefields** (B22, B23) | Maps and units can be made while the game runs | Joining the pieces | A saved fight loads its map by name from the project |
+| **Walking** (B1, B2, B5) | Free walking, slower on hard ground, places to visit, people to talk to | Time, regions, a meeting that starts an encounter | It thinks in chapters, each with its own map |
+| **Bands that move** (B4) | Simple walking by themselves | Our own planning | Too slow as it is, see above |
+| **Encounters** (B16 to B20) | Dialogue, choices, 224 script commands | The die, checks, results | Small screen: 240 by 160 dots |
+| **Trade** (B13 to B15) | Shops, a market, a shared store, money | Prices that move, load | - |
+| **The band** (B27 to B32) | Hiring made-up people, stat changes, tiredness, class changes, a book of records | Backgrounds, wages, mood, wounds, deeds | - |
+| **Contracts, factions, rumors, memory** | Nothing | All of it | - |
+| **Saving** (B39 to B41) | Saves, saving in a fight, export in the browser | The world's own part | - |
+
+### An engine of our own
+
+There are two ways to make one.
+
+| | Lex Talionis, changed by us | From the Sacred Stones source | From nothing |
+|---|---|---|---|
+| **What it is** | Python, free to change (MIT) | The original's C code, run without a GBA | Our own code, for example for the web |
+| **Fights on day one** | Yes | Yes, and exactly the original's | No. Rules, AI, animations, menus, sound and saves come first. Lex Talionis spends about 109,000 lines on its engine. We would need a part of that |
+| **The world: contracts, prices, bands** | We build it | We build it, in C | We build it |
+| **Speed** | The main limit | Very fast | As fast as we make it |
+| **Limits** | None that are fixed | Save and memory limits could go. But 127 classes, 255 people and stats of 31 are packed into its records, and each has to be widened by hand | None |
+| **Phone** | Any browser | [One port](https://github.com/kalasyan/fire-emblem-ss-recomp) runs on Android and PC, [another](https://github.com/FT775/fe8-pc-port) on Windows and Linux only. We found none for iPhone or the web | Any browser |
+| **Rights** | The engine is clear. Art from the original games is not | The original's code has no license, so nobody can grant the right to use it. The Android port's own layer is GPL-3.0. Players need their own game file | Ours. The art question stays |
+| **From The Colosseum** | Art, balance tests, ideas | Also the C rules and what we know of the code | Art, balance tests, ideas |
+
+**What we would really gain**
+
+- **From nothing:** speed, and a base with no odd corners. Nothing the player sees is new, because everything special about this game is built by us in all three cases. The price is a long time before the first fight.
+- **From the Sacred Stones source:** the exact original feel, and speed. The ports are only months old, and their code can't be copied into this public repository without care: we would keep our own changes here and fetch the rest, as The Colosseum does.
+- **With Lex Talionis** most of the gain of an own engine is there: we may change any line. The world half (section 4) doesn't depend on it, so its rules and tests survive if we ever change the base.
+
+**What would change our mind:** if spike A is too slow on the phone even with our own planning, the Android port of the original is the next to try, if Tyler's phone is an Android one.
+
+### The stack
 
 - **Engine: [Lex Talionis](https://gitlab.com/rainlash/lt-maker),** MIT license, at one fixed version (`f3c19a4`, 2026-12-29). A script fetches it, so it isn't copied into our repository.
 - **Language: Python 3.12** with pygame-ce 2.5.7, the versions its browser build runs.
@@ -178,7 +236,7 @@ Read from its source and guides on 2026-12-31. Tyler tried a game made with it o
 
 | Base | Why not |
 |---|---|
-| **Fire Emblem: The Sacred Stones** as a romhack | The runner-up, and the way back if spikes A and B fail. A real GBA game with our tools ready. But only about 12 KB of its save is free for the world (perhaps more with a rewritten save), it has 255 people, 127 classes and stats up to 31, walking would be built from nothing, and everything is C |
+| **Fire Emblem: The Sacred Stones** as a romhack | A real GBA game with our tools ready. But only about 12 KB of its save is free for the world (perhaps more with a rewritten save), it has 255 people, 127 classes and stats up to 31, walking would be built from nothing, and everything is C |
 | **[Tactile](https://feuniverse.us/t/tactile-srpg-game-engine-and-fexna/10614)**, another engine for games like this | It is set up with Visual Studio, and may not be sold. We found no web version, no walking mode, and no official release after early 2023. A quick look, not a test |
 | **FEBuilderGBA** | Good for chapters made by hand. Most of this game is new systems |
 | **The C skill system** | Brings many skills we don't need, and has the same GBA limits |
@@ -208,7 +266,7 @@ Each one ends in something Tyler can play or see.
 ### For Tyler
 
 1. **How do you travel?** Drafted as walking freely over the land (B1). The other way is roads between towns, which is quicker to build but less open.
-2. **Is it fine that this isn't a real GBA romhack?** We go ahead on Lex Talionis unless Tyler objects.
+2. **Which engine, finally?** Lex Talionis changed by us, the Sacred Stones source, or our own from nothing, compared in [section 5](#an-engine-of-our-own). Tyler leans to the first.
 
 ### Assumed until Tyler says otherwise
 
