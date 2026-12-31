@@ -8,3 +8,14 @@
 - **Why:**
 - **Alternatives rejected:**
 -->
+
+## 2026-12-31 - FE-Merc is the home, FE_RH is for reuse
+
+- **Decided by Tyler:** "One of my repos is another project, added for context or reuse of resources", and "Correct" to that being `FE_RH`
+- **So:** tools are copied from it on purpose, piece by piece, and nothing is changed there
+
+## 2026-12-31 - Proposed: The Sacred Stones and the decompilation as the base
+
+- **Status:** Claude's proposal, decided when Tyler approves the design
+- **Why:** the only GBA Fire Emblem with a world map, a decompiled source, and tools that already work in The Colosseum
+- **Alternatives rejected:** Lex Talionis (no GBA limits, but not a romhack and weak on phones), FEBuilderGBA alone, the C skill system. Reasons are in [DESIGN.md](DESIGN.md#5-stack-and-why)
